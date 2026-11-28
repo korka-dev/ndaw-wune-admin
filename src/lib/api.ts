@@ -248,6 +248,15 @@ export const superviseursApi = {
   delete: (id: string, definitif = false) => api.delete(`/admin/superviseurs/${id}`, { params: definitif ? { definitif: true } : undefined }),
   restore: (id: string) => api.post(`/admin/superviseurs/${id}/restaurer`),
   toggleStatus: (id: string) => api.post(`/admin/superviseurs/${id}/toggle-status`),
+  /** Affectations superviseur → tuteurs depuis l'onglet « Classes » de la base de l'année. */
+  importAffectations: (file: File, dryRun: boolean, remplacer: boolean) => {
+    const form = new FormData();
+    form.append("file", file);
+    return api.post("/admin/superviseurs/import-affectations", form, {
+      params: { dry_run: dryRun, remplacer },
+      headers: { "Content-Type": "multipart/form-data" },
+    });
+  },
   assignTeachers: (id: string, ids: string[]) => api.post(`/admin/superviseurs/${id}/assign-teachers`, { assigned_teacher_ids: ids }),
   exportCsv: () => api.get("/admin/superviseurs/export/csv", { responseType: "blob" }),
   exportXlsx: (fields?: string) => api.get("/admin/superviseurs/export/xlsx", { params: fields ? { fields } : undefined, responseType: "blob" }),
