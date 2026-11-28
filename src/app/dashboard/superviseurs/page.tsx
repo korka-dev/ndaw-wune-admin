@@ -137,6 +137,13 @@ export default function SuperviseursPage() {
         await superviseursApi.update(modal.sup.id, form);
         load(false); setModal(null);
       }
+    } catch (e: any) {
+      // Ex. 409 : numéro déjà pris par un compte absent de la liste (archivé,
+      // inspecteur, évaluateur…). Sans ce message, « Enregistrer » ne faisait rien.
+      const detail = e?.response?.data?.detail;
+      const texte = typeof detail === "string" ? detail : "";
+      if (e?.response?.status === 409 && /téléphone/i.test(texte)) setPhoneError(texte);
+      else notifyError(texte || "L'enregistrement a échoué. Réessayez dans un instant.", e);
     } finally { setLoading(false); }
   };
 

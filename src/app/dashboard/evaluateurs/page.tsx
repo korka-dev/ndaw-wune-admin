@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { notifyError } from "@/lib/notify";
 import { evaluateursApi, schoolsApi, teachersApi } from "@/lib/api";
 import Pagination from "@/components/Pagination";
 import { useArchive, ArchiveNotice, ShowArchivedToggle, ArchivedBadge, RestoreButton, ArchiveConsequences } from "@/components/ArchiveControls";
@@ -63,6 +64,9 @@ export default function EvaluateursPage() {
         await evaluateursApi.update(modal.ev.id, form);
       }
       load(false); setModal(null);
+    } catch (e: any) {
+      const detail = e?.response?.data?.detail;
+      notifyError(typeof detail === "string" && detail ? detail : "L'enregistrement a échoué. Réessayez dans un instant.", e);
     } finally { setLoading(false); }
   };
 
