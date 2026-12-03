@@ -89,7 +89,7 @@ export default function ComptesPage() {
 
   const doReset = async () => {
     if (!resetTarget) return;
-    if (resetPwd.trim().length < 8) { setResetError("Au moins 8 caractères."); return; }
+    if (!resetPwd.trim()) { setResetError("Saisissez un mot de passe."); return; }
     setResetting(true); setResetError("");
     try {
       await usersApi.resetPassword(resetTarget.id, { new_password: resetPwd.trim(), force_change: resetForce });
@@ -241,7 +241,7 @@ export default function ComptesPage() {
             {resetError && (
               <div role="alert" className="bg-danger-soft text-danger rounded-xl px-4 py-2.5 text-sm mb-4">{resetError}</div>
             )}
-            <label className="block text-sm font-medium text-tx mb-1" htmlFor="reset-pwd">Mot de passe (8 caractères minimum)</label>
+            <label className="block text-sm font-medium text-tx mb-1" htmlFor="reset-pwd">Mot de passe</label>
             <input
               id="reset-pwd"
               type="password"
