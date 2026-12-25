@@ -19,6 +19,7 @@ const FEATURE_LABELS: Record<string, string> = {
   remarques: "Remarques",
   profil: "Profil",
   visites: "Visites",
+  seance: "Séance (chronomètre)",
   timer_start: "Timer — Démarrage",
   timer_pause: "Timer — Pause",
   timer_resume: "Timer — Reprise",
@@ -26,6 +27,7 @@ const FEATURE_LABELS: Record<string, string> = {
 };
 
 const TIMER_BADGE: Record<string, string> = {
+  seance:       "bg-success-soft text-success",
   timer_start:  "bg-success-soft text-success",
   timer_pause:  "bg-warn-soft text-warn",
   timer_resume: "bg-primary-soft text-primary",
@@ -37,6 +39,13 @@ function fmtDuration(seconds: number | null | undefined) {
   const m = Math.floor(seconds / 60);
   const s = seconds % 60;
   return `${m}m ${String(s).padStart(2, "0")}s`;
+}
+
+/** Durée d'une ligne ; une séance sans durée mesurée dit pourquoi. */
+function dureeLigne(l: LogItem) {
+  if (l.duration_seconds != null) return fmtDuration(l.duration_seconds);
+  if (l.feature !== "seance") return "—";
+  return l.seance_statut === "en_cours" ? "en cours" : "non mesurée";
 }
 
 const ROLE_LABELS: Record<string, string> = {
@@ -54,6 +63,8 @@ interface LogItem {
   seance_id?: string | null;
   duration_seconds?: number | null;
   seance_auto_closed?: boolean | null;
+  seance_libelle?: string | null;
+  seance_statut?: string | null;
   created_at: string;
 }
 
@@ -222,11 +233,11 @@ export default function LogsUtilisationPage() {
                     </span>
                   )}
                 </td>
-                <td className="px-5 py-3 text-tx-muted font-mono text-[11px]">
-                  {l.seance_id ? l.seance_id.slice(0, 8) : "—"}
+                <td className="px-5 py-3 text-tx text-xs" title={l.seance_id ? `Séance ${l.seance_id}` : undefined}>
+                  {l.seance_libelle ?? (l.seance_id ? l.seance_id.slice(0, 8) : <span className="text-tx-muted">—</span>)}
                 </td>
                 <td className="px-5 py-3 text-tx-muted font-mono text-xs">
-                  {fmtDuration(l.duration_seconds)}
+                  {dureeLigne(l)}
                 </td>
                 <td className="px-5 py-3 text-tx-muted font-mono text-xs">
                   {new Date(l.created_at).toLocaleString("fr-FR")}
