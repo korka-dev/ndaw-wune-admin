@@ -10,7 +10,6 @@ const PAGE_SIZE = 50;
 const FEATURE_LABELS: Record<string, string> = {
   accueil: "Accueil",
   planning: "Planning",
-  timer: "Timer",
   rapports: "Rapports",
   rapport_journalier: "Rapport journalier",
   ressources: "Ressources",
@@ -19,6 +18,7 @@ const FEATURE_LABELS: Record<string, string> = {
   difficultes: "Difficultés",
   remarques: "Remarques",
   profil: "Profil",
+  visites: "Visites",
   timer_start: "Timer — Démarrage",
   timer_pause: "Timer — Pause",
   timer_resume: "Timer — Reprise",
